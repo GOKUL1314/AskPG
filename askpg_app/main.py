@@ -12,9 +12,9 @@ from fastapi.staticfiles import StaticFiles
 from google.genai import errors as genai_errors
 from pydantic import BaseModel, Field, field_validator
 
-from app.config import BASE_DIR, load_settings
-from app.db import introspect_schema
-from app.gemini_service import GeminiChatService
+from askpg_app.config import BASE_DIR, load_settings
+from askpg_app.db import introspect_schema
+from askpg_app.gemini_service import GeminiChatService
 
 STATIC_DIR: Path = BASE_DIR / "static"
 

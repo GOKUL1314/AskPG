@@ -10,8 +10,8 @@ from typing import Any
 from google import genai
 from google.genai import types
 
-from app.config import Settings
-from app.db import execute_readonly_sql
+from askpg_app.config import Settings
+from askpg_app.db import execute_readonly_sql
 
 
 @dataclass

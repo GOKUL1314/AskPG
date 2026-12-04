@@ -4,10 +4,10 @@ A local conversational Q&A web app built with Python, FastAPI, `pg8000`, and the
 
 ## Project Structure
 
-- `app/config.py` — Environment configuration loaded from `.env`.
-- `app/db.py` — Pure-Python `pg8000` schema introspection and safe read-only SQL execution.
-- `app/gemini_service.py` — `google-genai` client, live-schema `system_instruction`, and per-session chat memory.
-- `app/main.py` — FastAPI server (`lifespan` introspection, `/api/chat`, static frontend serving).
+- `askpg_app/config.py` — Environment configuration loaded from `.env`.
+- `askpg_app/db.py` — Pure-Python `pg8000` schema introspection and safe read-only SQL execution.
+- `askpg_app/gemini_service.py` — `google-genai` client, live-schema `system_instruction`, and per-session chat memory.
+- `askpg_app/main.py` — FastAPI server (`lifespan` introspection, `/api/chat`, static frontend serving).
 - `static/` — Minimalist dark-mode chat UI (`index.html`, `styles.css`, `app.js`) with `marked` + `DOMPurify`.
 
 ## Quick Start (PowerShell)
@@ -20,7 +20,16 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-uvicorn app.main:app --host 127.0.0.1 --port 8000
+uvicorn askpg_app.main:app
 ```
 
 Open `http://127.0.0.1:8000` in your browser.
+
+To run both **AskPG** and **Data_Extractor** together from `D:\g`:
+
+```powershell
+# From D:\g (with shared D:\g\.venv activated)
+python gateway.py
+```
+
+Then open `http://localhost:8000/askpg/` (or `http://localhost:8000/`) and `http://localhost:8000/data-extractor/`.

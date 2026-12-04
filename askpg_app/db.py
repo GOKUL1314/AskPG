@@ -11,7 +11,7 @@ from typing import Any
 
 import pg8000.dbapi
 
-from app.config import Settings
+from askpg_app.config import Settings
 
 _FORBIDDEN_KEYWORDS_RE = re.compile(
     r"\b(INSERT|UPDATE|DELETE|DROP|ALTER|TRUNCATE|CREATE|GRANT|REVOKE|MERGE)\b",
